@@ -1,0 +1,370 @@
+/*HEADER*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background-color: #007A36;
+    padding: 10px 20px;
+    height: 80px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed; /* <-- esto lo ancla */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #007A36;
+    height: 80px;
+    z-index: 1000; /* para que esté por encima del contenido */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    position: absolute;
+    left: 20px;
+}
+
+.logo img {
+    height: 60px;
+}
+
+.menus {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0 auto; /* centrar horizontalmente */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    
+}
+
+.menus li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+
+}
+
+.menus li a:hover {
+    background-color: white;
+    color: #007A36;
+}
+
+/*CONTENIDO*/
+.contenedor-catalogo {
+    display: flex;
+    gap: 40px;
+    padding: 40px 20px;
+    max-width: 1200px;     /* Limita el ancho máximo */
+    margin: 0 auto;        /* Centra horizontalmente */
+}
+
+
+.filtros {
+    width: 220px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.filtros h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.filtros label {
+    font-weight: normal;
+}
+
+.filtros hr {
+    margin: 15px 0;
+    border: 0;
+    border-top: 1px solid #ccc;
+}
+
+.btn-filtrar, .btn-borrar {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-filtrar {
+    background-color: #007A36;
+    color: white;
+    margin-right: 10px;
+}
+
+.btn-borrar {
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+}
+
+.productos {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.producto {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.producto img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain;
+}
+
+.producto h4 {
+    font-size: 16px;
+    margin: 15px 0 10px;
+}
+
+.producto p {
+    font-size: 14px;
+    color: #555;
+}
+
+.producto:hover {
+    border: 2px solid #007A36;
+    transition: border 0.3s ease-in-out;
+}
+
+/* --- Acerca de --- */
+.acerca-main {
+    padding: 100px 20px 40px; /* 100px por el header fijo */
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+.intro h1 {
+    font-size: 32px;
+    color: #007A36;
+}
+
+.intro p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.videos {
+    text-align: center;
+}
+
+.videos h2 {
+    color: #007A36;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-container iframe,
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Animación suave de entrada */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- CONTACTO --- */
+.contacto-main {
+    padding: 100px 20px 40px; /* espacio por el header */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulario-contacto {
+    background: #f9f9f9;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
+.formulario-contacto h1 {
+    font-size: 28px;
+    color: #007A36;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.formulario-contacto p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #555;
+    font-size: 16px;
+}
+
+.formulario-contacto form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-contacto label {
+    font-weight: bold;
+    color: #333;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto textarea:focus {
+    border-color: #007A36;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 122, 54, 0.3);
+}
+
+.formulario-contacto button {
+    background-color: #007A36;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formulario-contacto button:hover {
+    background-color: #005f2a;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: #007A36;
+    color: white;
+    padding: 40px 20px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-enlaces {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-enlaces h3 {
+    border-bottom: 1px solid white;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    font-size: 18px;
+}
+
+.footer-enlaces ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-enlaces ul li {
+    margin-bottom: 10px;
+}
+
+.footer-enlaces ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-enlaces ul li a:hover {
+    color: #FFD700;
+}
+
+.footer-logo {
+    flex: 1;
+    min-width: 200px;
+    text-align: right;
+}
+
+.footer-logo img {
+    max-width: 150px;
+    margin-bottom: 10px;
+}
+
+.footer-logo p {
+    font-style: italic;
+    font-size: 14px;
+}
+
+.footer-copy {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+}
